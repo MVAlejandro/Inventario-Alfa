@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (btnPrev) btnPrev.addEventListener('click', () => weekNavigation(-1, weeksByYear));
     if (btnNext) btnNext.addEventListener('click', () => weekNavigation(1, weeksByYear));
 });
+
 // Función de filtrado para reporte individual
 export async function indReportFilter(event) {
     event.preventDefault();
@@ -72,7 +73,7 @@ export async function indReportFilter(event) {
     renderStoreTable(filtered);
 }
 
-// Función de filtradogral por semana y año para reporte general
+// Función de filtrado gral por semana y año para reporte general
 export async function gralReportFilter(event) {
     event.preventDefault();
 
