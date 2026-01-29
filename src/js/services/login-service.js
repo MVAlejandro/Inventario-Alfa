@@ -14,23 +14,28 @@ export async function getSession() {
   return session;
 }
 
+let cachedProfile = null;
+
 // Función para obtener el rol del perfil
-export async function getUserRole(session) {
-  if (!session) {
-    console.warn('No hay sesión activa');
-    return null;
-  }
+export async function getUserProfile(session) {
+    if (!session) {
+        console.warn('No hay sesión activa');
+        return null;
+    }
 
-  const { data, error } = await supabase
-    .from('profiles')
-    .select('rol')
-    .eq('id', session.user.id)
-    .single();
+    if (cachedProfile) return cachedProfile;
 
-  if (error) {
-    console.error('Error al obtener el perfil del usuario:', error);
-    return null;
-  }
+    const { data, error } = await supabase
+        .from('profiles')
+        .select(`rol, nombre, apellido`)
+        .eq('id', session.user.id)
+        .single();
 
-  return data.rol;
+    if (error) {
+        console.error('Error al obtener el perfil del usuario:', error);
+        return null;
+    }
+
+    cachedProfile = data;
+    return data;
 }

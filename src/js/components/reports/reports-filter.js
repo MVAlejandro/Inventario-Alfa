@@ -31,7 +31,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (storeFilterEl || weekFilterEl || yearFilterEl) {
         indReportFilter(new Event('load'));
         gralReportFilter(new Event('load'));
-        renderGralGraphic(new Event('load'));
     }
 
     // Navegación de semanas si existen los elementos
@@ -101,4 +100,5 @@ export async function gralReportFilter(event) {
     renderGralTable(filtered[0] || {});
     renderDifference(filtered[0] || {});
     renderReliability(filtered[0] || {});
+    renderGralGraphic(yearFilter);
 }

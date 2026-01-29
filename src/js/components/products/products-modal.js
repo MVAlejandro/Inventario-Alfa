@@ -18,6 +18,7 @@ export async function renderProductsEditModal(producto) {
 
 // Función para guardar cambios
 document.getElementById('btn-edit-entry').addEventListener('click', async function() {
+    const form = document.getElementById('product-edit-form');
     // Referencias para validación
     const nombreIn = document.getElementById('edit-name');
     const codigoIn = document.getElementById('edit-code');
@@ -37,7 +38,12 @@ document.getElementById('btn-edit-entry').addEventListener('click', async functi
 
     const campos = document.querySelectorAll('input, select')
     if (!inputValidate(campos)) {
-        alert('Corrige los errores antes de guardar.')
+        Swal.fire({
+            title: 'Atención',
+            text: 'Corrige los errores antes de guardar.',
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
         return
     }
 
@@ -52,15 +58,28 @@ document.getElementById('btn-edit-entry').addEventListener('click', async functi
     try {
         await updateProduct(id_producto, updatedData);
 
+        form.querySelectorAll('.is-valid, .is-invalid').forEach(e => {
+            e.classList.remove('is-valid', 'is-invalid');
+        });
+
         // Cerrar el modal y mostrar alerta
         bootstrap.Modal.getInstance(document.getElementById('edit-modal')).hide();
-        alert('Producto actualizado correctamente.');
+        Swal.fire({
+            title: 'Producto actualizado correctamente.',
+            icon: 'success',
+            confirmButtonText: 'OK'
+        });
 
         // Recarga la tabla con los datos actualizados
         await renderProductsTable();
     } catch (err) {
         console.error('Error al actualizar producto:', err);
-        alert('Ocurrió un error al actualizar el producto.');
+        Swal.fire({
+            title: 'Oops...',
+            text: 'Ocurrió un error al actualizar el producto.',
+            icon: 'error',
+            confirmButtonText: 'OK'
+        });
     }
 });
 
@@ -71,7 +90,11 @@ document.getElementById('btn-delete-entry').addEventListener('click', async () =
 
     // Cerrar el modal y mostrar alerta
     bootstrap.Modal.getInstance(document.getElementById('delete-modal')).hide();
-    alert('producto eliminado correctamente.');
+    Swal.fire({
+        title: 'Producto eliminado correctamente.',
+        icon: 'success',
+        confirmButtonText: 'OK'
+    });
 
     // Recarga la tabla con los datos actualizados
     await renderProductsTable();

@@ -17,6 +17,7 @@ export async function renderMovementsEditModal(movimiento) {
 
 // Función para guardar cambios
 document.getElementById('btn-edit-entry').addEventListener('click', async function() {
+    const form = document.getElementById('movement-edit-form');
     // Referencias para validación
     const cantidadIn = document.getElementById('edit-amount');
     const observacionesIn = document.getElementById('edit-observations');
@@ -30,7 +31,12 @@ document.getElementById('btn-edit-entry').addEventListener('click', async functi
 
     const campos = document.querySelectorAll('input')
     if (!inputValidate(campos)) {
-        alert('Corrige los errores antes de guardar.')
+        Swal.fire({
+            title: 'Atención',
+            text: 'Corrige los errores antes de guardar.',
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
         return
     }
 
@@ -43,15 +49,28 @@ document.getElementById('btn-edit-entry').addEventListener('click', async functi
     try {
         await updateMovement(id_movimiento, updatedData);
 
+        form.querySelectorAll('.is-valid, .is-invalid').forEach(e => {
+            e.classList.remove('is-valid', 'is-invalid');
+        });
+
         // Cerrar el modal y mostrar alerta
         bootstrap.Modal.getInstance(document.getElementById('edit-modal')).hide();
-        alert('Movimiento actualizado correctamente.');
+        Swal.fire({
+            title: 'Movimiento actualizado correctamente.',
+            icon: 'success',
+            confirmButtonText: 'OK'
+        });
 
         // Recarga la tabla con los datos actualizados
         await renderMovementsTable();
     } catch (err) {
         console.error('Error al actualizar movimiento:', err);
-        alert('Ocurrió un error al actualizar el movimiento.');
+        Swal.fire({
+            title: 'Oops...',
+            text: 'Ocurrió un error al actualizar el movimiento.',
+            icon: 'error',
+            confirmButtonText: 'OK'
+        });
     }
 });
 
@@ -62,7 +81,11 @@ document.getElementById('btn-delete-entry').addEventListener('click', async () =
 
     // Cerrar el modal y mostrar alerta
     bootstrap.Modal.getInstance(document.getElementById('delete-modal')).hide();
-    alert('Movimiento eliminado correctamente.');
+    Swal.fire({
+        title: 'Movimiento eliminado correctamente.',
+        icon: 'success',
+        confirmButtonText: 'OK'
+    });
 
     // Recarga la tabla con los datos actualizados
     await renderMovementsTable();

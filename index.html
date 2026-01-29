@@ -21,14 +21,14 @@
 
     <!-- CONTENEDOR PRINCIPAL -->
     <main>
-        <section id="banner" class="mb-5">
-            <div class="text-center">
-                <h1 id="banner-title">Gestión de Inventario</h1>
+        <header>
+            <div class="container">
+                <h3 id="index-title">Gestión de Inventario</h3>
             </div>
-        </section>
+        </header>
 
         <!-- SECCIÓN DE RESUMEN -->
-        <section id="inventory-resume" class="pt-4">
+        <section id="inventory-resume" class="pt-2">
             <div class="container">
                 <div id="inventory-resume-container" class="row">
                     <div class="col-md-4">
@@ -85,12 +85,17 @@
         <!-- SECCIÓN DE GRÁFICO -->
         <section id="inventory-stat">
             <div id="inventory-stat-container" class="container pt-3">
-                <div class="ps-3 pe-3">
-                    <h4>Estadísticas de inventario</h4>
+                <div class="row ps-3 pe-3 pb-3">
+                    <div class="col-6 col-md-9 col-lg-10">
+                        <h4><a href="./reports.html">Estadísticas de inventario</a></h4>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2 d-flex justify-content-end">
+                        <h5 id="yearHeader" class="fw-bold">-</h5>
+                    </div>
                 </div>
-                <div id="inventory-graphic-container" class="row justify-content-center mt-2 p-4">
+                <div id="inventory-graphic-container" class="row justify-content-center mt-2 ps-4 pe-4 pb-4">
                     <div class="col-lg-10">
-                        <div id="canvas-container" class="align-items-center p-4">
+                        <div id="canvas-container" class="h-100 d-flex align-items-center justify-content-center ps-4 pe-4">
                             
                         </div>
                     </div>

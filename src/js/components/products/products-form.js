@@ -45,7 +45,12 @@ export async function addManualProduct(event) {
 
     const campos = form.querySelectorAll('input, select')
     if (!inputValidate(campos)) {
-        alert('Corrige los errores antes de guardar.')
+        Swal.fire({
+            title: 'Atención',
+            text: 'Corrige los errores antes de guardar.',
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
 
         // Restaurar estado del botón
         if (btn) {
@@ -73,7 +78,11 @@ export async function addManualProduct(event) {
 
     try {
         await createProduct(newProductData);
-        alert('Producto agregado con éxito.');
+        Swal.fire({
+            title: 'Producto agregado con éxito.',
+            icon: 'success',
+            confirmButtonText: 'OK'
+        });
         form.reset();
         form.querySelectorAll('.is-valid, .is-invalid').forEach(e => {
             e.classList.remove('is-valid', 'is-invalid');
@@ -83,7 +92,12 @@ export async function addManualProduct(event) {
         await renderProductsTable();
     } catch (err) {
         console.error('Error al agregar producto:', err);
-        alert('Ocurrió un error al agregar el producto.');
+        Swal.fire({
+            title: 'Oops...',
+            text: 'Ocurrió un error al agregar el producto.',
+            icon: 'error',
+            confirmButtonText: 'OK'
+        });
     } finally {
         // Restaurar estado del botón
         if (btn) {
@@ -119,7 +133,13 @@ export async function addExcelProduct(event) {
     textValidate(excelDataIn, excelDataError)
 
     if (!excelData) {
-        alert('Por favor, ingrese la información para agregar la entrada.')
+        Swal.fire({
+            title: 'Atención',
+            text: 'Ingrese la información para agregar la entrada.',
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
+
         // Restaurar estado del botón
         if (btn) {
             btn.disabled = false;
@@ -135,7 +155,12 @@ export async function addExcelProduct(event) {
 
     const campos = form.querySelectorAll('input')
     if (!inputValidate(campos)) {
-        alert('Corrige los errores antes de guardar.')
+        Swal.fire({
+            title: 'Atención',
+            text: 'Corrige los errores antes de guardar.',
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
         if (btn) btn.disabled = false;
         return
     }
@@ -171,10 +196,21 @@ export async function addExcelProduct(event) {
             insertedProducts++;
         } catch (err) {
             console.error('Error al insertar producto:', newProductData, err);
+            Swal.fire({
+                title: 'Oops...',
+                text: 'Ocurrió un error al agregar el producto.',
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
         } 
     }
 
-    alert(`Se agregaron ${insertedProducts} productos.`);
+    Swal.fire({
+        title: 'Productos agregados con éxito.',
+        text: `Se agregaron ${insertedProducts} registros.`,
+        icon: 'success',
+        confirmButtonText: 'OK'
+    });
     form.reset();
     form.querySelectorAll('.is-valid, .is-invalid').forEach(e => {
         e.classList.remove('is-valid', 'is-invalid');

@@ -43,9 +43,9 @@ document.addEventListener('click', function(e) {
     }
 });
 
-// Declarar los botones de editar
+// Acciones del modal de edición
 const editModal = document.getElementById('edit-modal');
-
+// Al abrir modal
 editModal.addEventListener('shown.bs.modal', event => {
     const button = event.relatedTarget;
     const countData = JSON.parse(button.getAttribute('count-data'));
@@ -56,17 +56,26 @@ editModal.addEventListener('shown.bs.modal', event => {
         document.querySelectorAll('#edit-modal input').forEach(input => (input.value = ''));
     });
 });
+// Al cerrar modal
+editModal.addEventListener('hidden.bs.modal', () => {
+    editModal.querySelectorAll('.is-valid, .is-invalid').forEach(e => {
+        e.classList.remove('is-valid', 'is-invalid');
+    });
 
-// Declarar los botones de eliminar
+    editModal.querySelectorAll('input, select').forEach(el => {
+        el.value = '';
+    });
+});
+
+// Acciones del modal de eliminación
 const deleteModal = document.getElementById('delete-modal');
-
+// Al abrir modal
 deleteModal.addEventListener('show.bs.modal', event => {
     const button = event.relatedTarget;
     const idCount = button.dataset.id;
     document.getElementById('delete-id-count').value = idCount;
-
-    // Limpiar información al cerrar modal
-    deleteModal.addEventListener('hidden.bs.modal', () => {
-        document.getElementById('delete-id-count').value = '';
-    });
+});
+// Limpiar información al cerrar modal
+deleteModal.addEventListener('hidden.bs.modal', () => {
+    document.getElementById('delete-id-product').value = '';
 });

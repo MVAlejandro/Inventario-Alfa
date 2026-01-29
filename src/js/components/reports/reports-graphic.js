@@ -1,12 +1,15 @@
 // Servicios Supabase
 import { generateGralSummaries } from '../../services/reports-service.js';
 
-let allSummaries = [];
+let summaries = [];
 
 // Función para crear el gráfico de confiabilidad
-export async function renderGralGraphic() {
+export async function renderGralGraphic(year) {
     // Obtener allSummarieses de la lista filtrada
-    allSummaries = await generateGralSummaries();
+    summaries = await generateGralSummaries();
+    
+    // Usar solo entradas del año del filtro
+    const allSummaries = summaries.filter(s => s.anio == year);
     
     const container = document.getElementById("canvas-container");
     // Limpiar antes de insertar
@@ -60,7 +63,8 @@ export async function renderGralGraphic() {
             scales: {
                 y: {
                     beginAtZero: true,
-                    max: 140,
+                    min: 60,
+                    max: 120,
                     title: { display: true, text: 'Confiabilidad (%)' }
                 },
                 x: {

@@ -46,7 +46,12 @@ export async function addManualMovement(event) {
 
     const campos = form.querySelectorAll('input, select')
     if (!inputValidate(campos)) {
-        alert('Corrige los errores antes de guardar.')
+        Swal.fire({
+            title: 'Atención',
+            text: 'Corrige los errores antes de guardar.',
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
 
         // Restaurar estado del botón
         if (btn) {
@@ -76,7 +81,11 @@ export async function addManualMovement(event) {
 
     try {
         await createMovement(newMovementData);
-        alert('Movimiento agregado con éxito.');
+        Swal.fire({
+            title: 'Movimiento agregado con éxito.',
+            icon: 'success',
+            confirmButtonText: 'OK'
+        });
         form.reset();
         form.querySelectorAll('.is-valid, .is-invalid').forEach(e => {
             e.classList.remove('is-valid', 'is-invalid');
@@ -86,7 +95,12 @@ export async function addManualMovement(event) {
         await renderMovementsTable();
     } catch (err) {
         console.error('Error al agregar movimiento:', err);
-        alert('Ocurrió un error al agregar el movimiento.');
+        Swal.fire({
+            title: 'Oops...',
+            text: 'Ocurrió un error al generar el movimiento.',
+            icon: 'error',
+            confirmButtonText: 'OK'
+        });
     } finally {
         // Restaurar estado del botón
         if (btn) {
@@ -116,13 +130,18 @@ export async function addExcelMovement(event) {
     // Referencias para validación y errores
     const excelData = document.getElementById('excel-data').value
     const excelDataIn = document.getElementById('excel-data')
-    const excelDataError = document.getElementById('excel-data')
+    const excelDataError = document.getElementById('error-excel-data')
 
     // Validaciones
     textValidate(excelDataIn, excelDataError)
 
     if (!excelData) {
-        alert('Por favor, ingrese la información para agregar la entrada.')
+        Swal.fire({
+            title: 'Atención',
+            text: 'Ingrese la información para agregar la entrada.',
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
         // Restaurar estado del botón
         if (btn) {
             btn.disabled = false;
@@ -138,7 +157,12 @@ export async function addExcelMovement(event) {
 
     const campos = form.querySelectorAll('input')
     if (!inputValidate(campos)) {
-        alert('Corrige los errores antes de guardar.')
+        Swal.fire({
+            title: 'Atención',
+            text: 'Corrige los errores antes de guardar.',
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
         if (btn) btn.disabled = false;
         return
     }
@@ -172,10 +196,21 @@ export async function addExcelMovement(event) {
             insertedMovements++;
         } catch (err) {
             console.error('Error al insertar movimiento:', newMovementData, err);
+            Swal.fire({
+                title: 'Oops...',
+                text: 'Ocurrió un error al generar el movimiento.',
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
         }
     }
 
-    alert(`Se agregaron ${insertedMovements} movimientos.`);
+    Swal.fire({
+        title: 'Movimientos agregados con éxito.',
+        text: `Se agregaron ${insertedMovements} registros.`,
+        icon: 'success',
+        confirmButtonText: 'OK'
+    });
     form.reset();
     form.querySelectorAll('.is-valid, .is-invalid').forEach(e => {
         e.classList.remove('is-valid', 'is-invalid');

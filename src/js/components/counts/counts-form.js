@@ -70,7 +70,12 @@ export async function addManualCount(event) {
 
     const campos = form.querySelectorAll('input, select')
     if (!inputValidate(campos)) {
-        alert('Corrige los errores antes de guardar.')
+        Swal.fire({
+            title: 'Atención',
+            text: 'Corrige los errores antes de guardar.',
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
 
         // Restaurar estado del botón
         if (btn) {
@@ -100,7 +105,11 @@ export async function addManualCount(event) {
 
     try {
         await createCount(newCountData);
-        alert('Conteo agregado con éxito.');
+        Swal.fire({
+            title: 'Conteo agregado con éxito.',
+            icon: 'success',
+            confirmButtonText: 'OK'
+        });
         form.reset();
         form.querySelectorAll('.is-valid, .is-invalid').forEach(e => {
             e.classList.remove('is-valid', 'is-invalid');
@@ -110,7 +119,12 @@ export async function addManualCount(event) {
         await renderCountsTable();
     } catch (err) {
         console.error('Error al agregar conteo:', err);
-        alert('Ocurrió un error al agregar el conteo.');
+        Swal.fire({
+            title: 'Oops...',
+            text: 'Ocurrió un error al agregar el conteo.',
+            icon: 'error',
+            confirmButtonText: 'OK'
+        });
     } finally {
         // Restaurar estado del botón
         if (btn) {
@@ -140,13 +154,19 @@ export async function addExcelCount(event) {
     // Referencias para validación y errores
     const excelData = document.getElementById('excel-data').value
     const excelDataIn = document.getElementById('excel-data')
-    const excelDataError = document.getElementById('excel-data')
+    const excelDataError = document.getElementById('error-excel-data')
 
     // Validaciones
     textValidate(excelDataIn, excelDataError)
 
     if (!excelData) {
-        alert('Por favor, ingrese la información para agregar la entrada.')
+        Swal.fire({
+            title: 'Atención',
+            text: 'Ingrese la información para agregar la entrada.',
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
+        
         // Restaurar estado del botón
         if (btn) {
             btn.disabled = false;
@@ -162,7 +182,12 @@ export async function addExcelCount(event) {
 
     const campos = form.querySelectorAll('input')
     if (!inputValidate(campos)) {
-        alert('Corrige los errores antes de guardar.')
+        Swal.fire({
+            title: 'Atención',
+            text: 'Corrige los errores antes de guardar.',
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
         if (btn) btn.disabled = false;
         return
     }
@@ -201,10 +226,21 @@ export async function addExcelCount(event) {
             insertedCounts++;
         } catch (err) {
             console.error('Error al insertar conteo:', newCountData, err);
+            Swal.fire({
+                title: 'Oops...',
+                text: 'Ocurrió un error al generar el conteo.',
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
         }
     }
 
-    alert(`Se agregaron ${insertedCounts} conteos.`);
+    Swal.fire({
+        title: 'Conteos agregados con éxito.',
+        text: `Se agregaron ${insertedCounts} registros.`,
+        icon: 'success',
+        confirmButtonText: 'OK'
+    });
     form.reset();
     form.querySelectorAll('.is-valid, .is-invalid').forEach(e => {
         e.classList.remove('is-valid', 'is-invalid');

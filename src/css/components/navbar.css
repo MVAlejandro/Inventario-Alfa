@@ -2,6 +2,7 @@
 /*--- Barra de relleno superior ---*/
 #top-bar {
     background-color: var(--primary);
+    color: var(--text-light) !important;
     height: 38.4px;
 }
 
@@ -39,40 +40,31 @@
     margin: 0; 
 }
 
-.nav-prin {
+.nav-link {
     color: var(--text-light);
 }
 
-.nav-prin.link-active {
+.nav-link.link-active {
     color: var(--primary);
     font-weight: bold;
 }
 
-.nav-prin.link-active::after {
+.nav-link.link-active::after {
     width: 100%;
 }
 
 @media (min-width: 992px){
-    .nav-prin {
+    .nav-link {
         position: relative;
         transition: color 0.3s ease;
     }
-    .nav-prin:hover {
-        color: var(--primary); 
+
+    .nav-link:hover {
+        color: var(--primary);
     }
-    .nav-prin::after {
-        content: "";
-        display: block;
-        width: 0;
-        height: 3px;
-        background: var(--primary); 
-        transition: width 0.3s;
-        position: absolute;
-        bottom: -5px;
-        left: 0;
-    }
-    .nav-prin:hover::after {
-        width: 100%; 
+
+    .nav-link.link-active {
+        border-bottom: 2px solid var(--primary);
     }
 }
 

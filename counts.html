@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registro de Conteos - Pallets Alfa</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 </head>
 <body>
     
@@ -34,7 +35,7 @@
                         <h4 class="fw-bold">Gestión de Existencias Físicas</h4>
                     </div>
                     <div class="col-5 col-md-3 col-lg-2 d-flex align-items-center">
-                        <button id="btn-add-count" class="btn btn-primary d-flex align-items-center" data-admin-only>
+                        <button id="btn-add-count" class="btn btn-primary d-flex align-items-center d-none" data-comp-only>
                             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
                                 <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
                             </svg>
@@ -98,7 +99,7 @@
                             <th class="p-3">ALMACÉN</th>
                             <th class="p-3">CANTIDAD</th>
                             <th class="p-3">OBSERVACIONES</th>
-                            <th data-admin-only></th>
+                            <th class="d-none" data-comp-only></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -230,6 +231,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="module" src="/src/js/pages/counts.js"></script>
 </body>
 </html>
